@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FOR You | متجرك الذكي للتسوق المميز</title>
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Tajawal for modern Arabic look -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9fafc;
+            color: #1e2a3e;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c084fc;
+            border-radius: 10px;
+        }
+
+        /* Reusable Containers */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 16px 0;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a855f7, #ec489a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-size: 14px;
+            font-weight: 500;
+            background: none;
+            color: #6b7280;
+            -webkit-background-clip: unset;
+        }
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+            position: relative;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 60px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: #c084fc;
+            box-shadow: 0 0 0 3px rgba(192,132,252,0.2);
+        }
+        .search-bar i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-icons i {
+            font-size: 22px;
+            color: #334155;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-icons i:hover {
+            color: #a855f7;
+        }
+        .cart-badge {
+            position: relative;
+        }
+        .badge-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #ec489a;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, #f3e8ff 0%, #fce7f3 100%);
+            border-radius: 0 0 40px 40px;
+            padding: 50px 0;
+            margin-bottom: 40px;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to left, #7e22ce, #db2777);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .btn-primary {
+            background: #8b5cf6;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(139,92,246,0.3);
+        }
+        .btn-primary:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+        .hero-img img {
+            max-width: 320px;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+        }
+
+        /* Category Tabs */
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 30px 0 20px 0;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50px;
+            height: 4px;
+            background: #c084fc;
+            border-radius: 4px;
+        }
+        .categories {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 10px 0 20px;
+            scrollbar-width: thin;
+        }
+        .cat-card {
+            background: white;
+            border-radius: 60px;
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .cat-card i {
+            font-size: 20px;
+            color: #a855f7;
+        }
+        .cat-card.active {
+            background: #8b5cf6;
+            color: white;
+            border-color: #8b5cf6;
+        }
+        .cat-card.active i {
+            color: white;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+            margin: 30px 0 50px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #edf2f7;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+            border-color: #e9d5ff;
+        }
+        .product-img {
+            background: #fef9ff;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .product-img img {
+            width: 70%;
+            transition: 0.3s;
+        }
+        .product-card:hover .product-img img {
+            transform: scale(1.03);
+        }
+        .discount-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ec489a;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .product-info {
+            padding: 16px;
+        }
+        .product-title {
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .price {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            margin: 8px 0;
+        }
+        .current-price {
+            font-weight: 800;
+            color: #1e293b;
+            font-size: 20px;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        .rating {
+            color: #fbbf24;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        .add-to-cart {
+            width: 100%;
+            background: #f1f5f9;
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-family: 'Tajawal', sans-serif;
+            transition: 0.2s;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .add-to-cart:hover {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 16px;
+        }
+        .footer-col p {
+            font-size: 14px;
+            max-width: 250px;
+        }
+        .social i {
+            font-size: 22px;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #334155;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .search-bar {
+                max-width: 100%;
+                margin: 8px 0;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .hero-img img {
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="container nav-container">
+        <div class="logo">FOR You <span>✨ الذكي</span></div>
+        <div class="search-bar">
+            <input type="text" placeholder="ابحث عن منتجات ... هدايا، إلكترونيات، موضة" id="searchInput">
+            <i class="fas fa-search"></i>
+        </div>
+        <div class="nav-icons">
+            <i class="far fa-heart"></i>
+            <div class="cart-badge">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge-count" id="cartCount">0</span>
+            </div>
+            <i class="far fa-user-circle"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>تسوق بطريقة <br> أذكى مع <span style="color:#a855f7;">FOR You</span></h1>
+            <button class="btn-primary" id="exploreBtn">استكشف العروض <i class="fas fa-arrow-left"></i></button>
+        </div>
+        <div class="hero-img">
+            <img src="https://placehold.co/600x500/f3e8ff/8b5cf6?text=FOR+You+Style" alt="shopping">
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Categories Section -->
+    <h2 class="section-title">الأقسام المميزة</h2>
+    <div class="categories" id="categoriesContainer">
+        <div class="cat-card active" data-cat="all"><i class="fas fa-th-large"></i> الكل</div>
+        <div class="cat-card" data-cat="electronics"><i class="fas fa-mobile-alt"></i> إلكترونيات</div>
+        <div class="cat-card" data-cat="beauty"><i class="fas fa-spa"></i> تجميل</div>
+        <div class="cat-card" data-cat="fashion"><i class="fas fa-tshirt"></i> أزياء</div>
+        <div class="cat-card" data-cat="home"><i class="fas fa-home"></i> منزل</div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<footer>
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <h4>FOR You</h4>
+            <p>منصة تسوق ذكية تجمع بين التكنولوجيا وأفضل التجارب.</p>
+        </div>
+        <div class="footer-col">
+            <h4>روابط سريعة</h4>
+            <p>عروض اليوم</p>
+            <p>برنامج الولاء</p>
+            <p>خدمة العملاء</p>
+        </div>
+        <div class="footer-col social">
+            <h4>تابعنا</h4>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-tiktok"></i>
+        </div>
+    </div>
+    <div class="copyright container">
+        © 2026 FOR You – تسوق بذكاء، تسوق بأناقة.
+    </div>
+</footer>
+
+<script>
+    // ---------- PRODUCT DATABASE ----------
+    const products = [
+        { id: 1, name: "سماعات لاسلكية Pro", price: 199, oldPrice: 350, category: "electronics", rating: 4.8, img: "https://placehold.co/400x400/e2e8f0/8b5cf6?text=Headphones", discount: "42%" },
+        { id: 2, name: "سيروم فيتامين C", price: 89, oldPrice: 149, category: "beauty", rating: 4.9, img: "https://placehold.co/400x400/fce7f3/a855f7?text=Serum", discount: "40%" },
+        { id: 3, name: "ساعة ذكية رياضية", price: 299, oldPrice: 499, category: "electronics", rating: 4.7, img: "https://placehold.co/400x400/e0f2fe/8b5cf6?text=Smartwatch" },
+        { id: 4, name: "فستان كاجوال شيك", price: 159, oldPrice: 280, category: "fashion", rating: 4.6, img: "https://placehold.co/400x400/f1f5f9/ec489a?text=Dress" },
+        { id: 5, name: "مجموعة أواني طهي", price: 399, oldPrice: 650, category: "home", rating: 4.8, img: "https://placehold.co/400x400/fef9c3/a855f7?text=Cookware" },
+        { id: 6, name: "حذاء رياضي خفيف", price: 229, oldPrice: 390, category: "fashion", rating: 4.5, img: "https://placehold.co/400x400/f3e8ff/7c3aed?text=Sneakers" },
+        { id: 7, name: "ماوس ألعاب احترافي", price: 79, oldPrice: 129, category: "electronics", rating: 4.9, img: "https://placehold.co/400x400/e2e8f0/9333ea?text=Gaming+Mouse" },
+        { id: 8, name: "عطر فواح تدوم طويلاً", price: 179, oldPrice: 320, category: "beauty", rating: 4.9, img: "https://placehold.co/400x400/fae8ff/d946ef?text=Perfume" }
+    ];
+
+    let cartItems = [];
+    let currentCategory = "all";
+    let searchQuery = "";
+
+    function updateCartBadge() {
+        const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById("cartCount").innerText = totalQty;
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        const existing = cartItems.find(item => item.id === productId);
+        if(existing) {
+            existing.qty++;
+        } else {
+            cartItems.push({ ...product, qty: 1 });
+        }
+        updateCartBadge();
+        alert(`✨ تم إضافة ${product.name} إلى سلة التسوق`);
+    }
+
+    function renderProducts() {
+        let filtered = products;
+        if(currentCategory !== "all") {
+            filtered = filtered.filter(p => p.category === currentCategory);
+        }
+        if(searchQuery.trim() !== "") {
+            filtered = filtered.filter(p => p.name.includes(searchQuery) || p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+        }
+        const grid = document.getElementById("productsGrid");
+        if(filtered.length === 0) {
+            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px;">لا توجد منتجات مطابقة 🔍 جرب بحث آخر</div>`;
+            return;
+        }
+        grid.innerHTML = filtered.map(product => `
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="${product.img}" alt="${product.name}">
+                    ${product.discount ? `<span class="discount-badge">-${product.discount}</span>` : ''}
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${product.name}</div>
+                    <div class="price">
+                        <span class="current-price">${product.price} ر.س</span>
+                        ${product.oldPrice ? `<span class="old-price">${product.oldPrice} ر.س</span>` : ''}
+                    </div>
+                    <div class="rating">${"★".repeat(Math.floor(product.rating))}${product.rating % 1 ? "½" : ""} (${product.rating})</div>
+                    <button class="add-to-cart" data-id="${product.id}">➕ أضف إلى السلة</button>
+                </div>
+            </div>
+        `).join('');
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.getAttribute('data-id'));
+                addToCart(id);
+            });
+        });
+    }
+
+    function setupEventListeners() {
+        const catCards = document.querySelectorAll('.cat-card');
+        catCards.forEach(card => {
+            card.addEventListener('click', () => {
+                catCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                currentCategory = card.getAttribute('data-cat');
+                renderProducts();
+            });
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        document.getElementById('exploreBtn').addEventListener('click', () => {
+            document.querySelector('.products-grid').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+
+    function init() {
+        renderProducts();
+        setupEventListeners();
+        updateCartBadge();
+    }
+    init();
+</script>
+</body>
+</html>
